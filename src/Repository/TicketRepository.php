@@ -65,8 +65,8 @@ class TicketRepository extends ServiceEntityRepository
             ->andWhere('t.status IN (:statuses)')
             ->setParameter('project', $project)
             ->setParameter('statuses', TicketStatus::activeValues())
-            ->orderBy('t.updatedAt', 'DESC')
-            ->addOrderBy('t.id', 'DESC')
+            ->orderBy('t.updatedAt', \SortDirection::Descending)
+            ->addOrderBy('t.id', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult()
@@ -127,7 +127,7 @@ class TicketRepository extends ServiceEntityRepository
             $qb->addOrderBy($expression, $direction);
         }
 
-        $qb->addOrderBy('t.id', 'DESC');
+        $qb->addOrderBy('t.id', \SortDirection::Descending);
     }
 
     /**

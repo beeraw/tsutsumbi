@@ -27,8 +27,8 @@ class TicketEventRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('e')
             ->andWhere('e.ticket = :ticket')
             ->setParameter('ticket', $ticket)
-            ->orderBy('e.createdAt', 'ASC')
-            ->addOrderBy('e.id', 'ASC')
+            ->orderBy('e.createdAt', \SortDirection::Ascending)
+            ->addOrderBy('e.id', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

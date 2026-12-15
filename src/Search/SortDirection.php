@@ -14,8 +14,8 @@ enum SortDirection: string
         return self::Asc === $this ? self::Desc : self::Asc;
     }
 
-    public function toDql(): string
+    public function toDql(): \SortDirection
     {
-        return self::Asc === $this ? 'ASC' : 'DESC';
+        return self::Asc === $this ? \SortDirection::Ascending : \SortDirection::Descending;
     }
 }

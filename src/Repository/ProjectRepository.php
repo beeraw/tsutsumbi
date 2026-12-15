@@ -76,7 +76,7 @@ class ProjectRepository extends ServiceEntityRepository
             ->setParameter('activeStatuses', TicketStatus::activeValues())
             ->setParameter('blockedStatus', TicketStatus::Blocked->value)
             ->groupBy('p.id')
-            ->orderBy('lastActivityAt', 'DESC')
+            ->orderBy('lastActivityAt', \SortDirection::Descending)
         ;
 
         if (!$includeArchived) {

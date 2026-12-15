@@ -26,7 +26,7 @@ class AttachmentRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('a')
             ->andWhere('a.id > :min')
             ->setParameter('min', $min)
-            ->orderBy('a.id', 'ASC')
+            ->orderBy('a.id', \SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
