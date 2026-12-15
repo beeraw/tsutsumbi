@@ -3,8 +3,8 @@
 # One system image for the application. It holds PHP, its extensions and the tools, never the code: the code is the
 # git checkout of the server, mounted over /app, so a release is a git pull and this image is only rebuilt, on the
 # server itself by deploy/server/tsutsumbi-deploy, when this file or docker/ change.
-# The PHP patch is pinned so that a security release is a commit: 8.5.12 is the version running on rossem.
-FROM dunglas/frankenphp:1-php8.5.12-trixie
+# The PHP patch is pinned so that a security release is a commit: 8.6.0 is the version running on rossem.
+FROM dunglas/frankenphp:1-php8.6.0-trixie
 
 ENV TZ=Indian/Mayotte \
     APP_ENV=prod \
@@ -24,8 +24,8 @@ RUN apt-get update \
         mariadb-client \
     && rm -rf /var/lib/apt/lists/*
 
-# ctype, fileinfo, iconv, mbstring and zlib are compiled into the base image.
-RUN install-php-extensions imagick intl opcache pdo_mysql zip
+# ctype, fileinfo, iconv and zlib are compiled into the base image.
+RUN install-php-extensions imagick intl mbstring opcache pdo_mysql zip
 
 COPY docker/php/tsutsumbi.ini $PHP_INI_DIR/conf.d/zz-tsutsumbi.ini
 COPY docker/frankenphp/Caddyfile /etc/frankenphp/Caddyfile

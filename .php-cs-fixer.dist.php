@@ -25,7 +25,7 @@ return (new PhpCsFixer\Config())
         'phpdoc_to_comment' => false,
     ])
     ->setRiskyAllowed(true)
-    // PHP 8.5 is ahead of what this php-cs-fixer release declares support for.
+    // shortcut: PHP-CS-Fixer parses syntax up to PHP 8.5 only and the code uses no 8.6 syntax yet; drop once it supports 8.6.
     ->setUnsupportedPhpVersionAllowed(true)
     ->setFinder($finder)
 ;

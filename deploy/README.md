@@ -5,7 +5,7 @@ sous Docker, base comprise, comme Stetboard ; rien ne change pour les autres sit
 
 ## Principe
 
-- **Une image système, sans le code** (`Dockerfile`, `docker/`) : PHP 8.5.12 sous FrankenPHP, les extensions
+- **Une image système, sans le code** (`Dockerfile`, `docker/`) : PHP 8.6.0 sous FrankenPHP, les extensions
   (imagick, intl, pdo_mysql, zip) et composer. Elle est construite **sur rossem**, par le script de livraison,
   seulement quand `Dockerfile` ou `docker/` change. Pas de registre, pas de jeton.
 - **Le code reste le checkout git** `/var/www/tsutsumbi.beeraw.yt/_online`, monté sur `/app`, avec son `.env.local`

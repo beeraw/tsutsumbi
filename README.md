@@ -258,7 +258,7 @@ name. The original name is kept for display only.
 ## Production
 
 Debian server, Caddy on the host, and two containers: the application
-(FrankenPHP, PHP 8.5) and its MariaDB 12.3. The host's Caddy keeps the TLS and
+(FrankenPHP, PHP 8.6) and its MariaDB 12.3. The host's Caddy keeps the TLS and
 forwards to `127.0.0.1:8100`. The procedure to move a server from PHP-FPM to the
 containers, the layout under `/srv/tsutsumbi-production` and the rollback are in
 `deploy/README.md`.

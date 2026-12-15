@@ -60,3 +60,4 @@
 ###> worktrees ###
 /.claude/worktrees/
 ###< worktrees ###
+/config/schema.json
