@@ -15,6 +15,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 
 /**
  * A functional unit of work: a feature, a fix, a chore — never a technical step.
@@ -91,7 +92,7 @@ class Ticket
      * @var Collection<int, Comment>
      */
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'ticket', cascade: ['persist'])]
-    #[ORM\OrderBy(['createdAt' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending])]
+    #[ORM\OrderBy(['createdAt' => SortDirection::Ascending, 'id' => SortDirection::Ascending])]
     private Collection $comments;
 
     /**

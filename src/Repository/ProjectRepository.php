@@ -10,6 +10,7 @@ use App\Enum\TicketStatus;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<Project>
@@ -76,7 +77,7 @@ class ProjectRepository extends ServiceEntityRepository
             ->setParameter('activeStatuses', TicketStatus::activeValues())
             ->setParameter('blockedStatus', TicketStatus::Blocked->value)
             ->groupBy('p.id')
-            ->orderBy('lastActivityAt', \SortDirection::Descending)
+            ->orderBy('lastActivityAt', SortDirection::Descending)
         ;
 
         if (!$includeArchived) {

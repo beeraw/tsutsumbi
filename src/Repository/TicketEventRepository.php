@@ -8,6 +8,7 @@ use App\Entity\Ticket;
 use App\Entity\TicketEvent;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<TicketEvent>
@@ -27,8 +28,8 @@ class TicketEventRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('e')
             ->andWhere('e.ticket = :ticket')
             ->setParameter('ticket', $ticket)
-            ->orderBy('e.createdAt', \SortDirection::Ascending)
-            ->addOrderBy('e.id', \SortDirection::Ascending)
+            ->orderBy('e.createdAt', SortDirection::Ascending)
+            ->addOrderBy('e.id', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

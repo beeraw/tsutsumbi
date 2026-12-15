@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\Attachment;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<Attachment>
@@ -26,7 +27,7 @@ class AttachmentRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('a')
             ->andWhere('a.id > :min')
             ->setParameter('min', $min)
-            ->orderBy('a.id', \SortDirection::Ascending)
+            ->orderBy('a.id', SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
