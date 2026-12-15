@@ -25,7 +25,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # ctype, fileinfo, iconv and zlib are compiled into the base image.
-RUN install-php-extensions imagick intl mbstring opcache pdo_mysql zip
+# imagick comes from a pinned GitHub commit (same as kds): PECL 3.8.1 does not build on PHP 8.6 (XtOffsetOf removed);
+# back to PECL once a release includes the fix.
+RUN install-php-extensions imagick/imagick@892c82d3ae3cbdc88d7949e0bab089f64313ed86 intl mbstring opcache pdo_mysql zip
 
 COPY docker/php/tsutsumbi.ini $PHP_INI_DIR/conf.d/zz-tsutsumbi.ini
 COPY docker/frankenphp/Caddyfile /etc/frankenphp/Caddyfile
